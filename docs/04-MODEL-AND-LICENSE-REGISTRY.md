@@ -92,3 +92,45 @@ Open weights do not imply public-domain ownership. A permissive license permits 
 - Wan2.2 TI2V 5B: https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B
 - Kokoro-82M: https://huggingface.co/hexgrad/Kokoro-82M
 - Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+
+## 7. Model selection update — 2026-12-05
+
+The original gpt-oss-20b recommendation is a baseline, not a winner. Add the newly reviewed candidates:
+
+### Liquid AI LFM2.5-24B-A2B
+- 24B total / 2B active MoE; 131K context; reasoning and tool calling.
+- Q4_K_M GGUF ~14.5 GB; QAD Q4_0 ~13.6 GB.
+- Candidate for local CPU test on 32 GiB with conservative context.
+- License is LFM Open License v1.0 (not Apache-2.0), with commercial rights ending at US$10M annual revenue for relevant legal entity unless separate license obtained. Proprietary fine-tunes permitted; no copyleft.
+
+### Liquid AI LFM3-Omni-2B
+- Approx. 4.5 GB snapshot; text/image/video/audio understanding, text/speech output.
+- Potential edge multimodal worker for media/audio-video comprehension.
+- Same LFM Open License v1.0 and US$10M commercial-use threshold.
+- Not a frontier reasoning model and not image/video generation.
+
+### Alibaba Qwen4-35B-A3B
+- 35B main / 3.8B active + 20.5B PLE (~56B total); native text, image and video input; 1M native context.
+- Apache-2.0.
+- Q4_K_M GGUF ~36 GB on disk, published resident RAM estimate ~21.9 GB. Could be tested on 32 GiB CPU host with 8K–16K context, one request and no concurrent media render.
+- Does not generate images or video.
+
+### Amazon Ergo-1.0
+- 1.1T total / 55B active MoE; 1M context; text-only; optimized for agentic coding and professional work.
+- Amazon Ergo Open-Weights License, not Apache-2.0; commercial use permitted subject to acceptable use policy. Separate written agreement for MaaS only above US$20M combined affiliate gross revenue in any consecutive 12 months.
+- MXFP4 weights 626 GB; no-go for current CPU/L4 infrastructure. First route: Bedrock with controlled usage.
+- Bedrock global cross-region price $1/M input and $3/M output; 400+ output tokens/sec is AWS's hosted claim. No in-region inference; global routing/data residency must be reviewed.
+
+### Updated roles
+| Need | Candidate |
+|---|---|
+| Local reasoning + tools | LFM2.5-24B-A2B vs gpt-oss-20b |
+| Local multimodal reasoning | Qwen4-35B-A3B |
+| Edge audio/video perception | LFM3-Omni-2B |
+| Simple light agent/routing | LFM3-1.7B |
+| Frontier engineering / long-horizon coding | Amazon Ergo on Bedrock |
+| Image generation | FLUX.2 Klein 4B |
+| Video generation | Wan2.2-TI2V-5B |
+
+See [full model portfolio update](10-MODEL-PORTFOLIO-UPDATE-2026-12-05.md) and AEI dossiers AEI-OS-000050 through AEI-OS-000053. No weights have been downloaded and no comparative benchmark has run.
