@@ -114,3 +114,47 @@ The repository's Compose file starts backend, frontend and a separate renderer s
 ## 7. Deployment status
 
 **NOT DEPLOYED.** This is a runbook proposal. No EC2, S3 bucket, IAM role, VPC, queue or model has been created by this documentation action.
+
+
+## 8. Live AWS account inspection — 2026-12-05
+
+Read-only inspection was performed against the connected AWS account in `eu-north-1`. No resources were created or modified.
+
+### Confirmed current state
+
+| Item | Observed state |
+|---|---|
+| Region | `eu-north-1` |
+| Running EC2 instances | 2 |
+| `atlas-gbrain` | `t4g.small`, 2 vCPU, running, eu-north-1a |
+| `atlasbot-aws` | `m7i-flex.large`, 2 vCPU, running, eu-north-1a |
+| Current standard On-Demand vCPU quota | 16 vCPU |
+| Current running standard instance usage | 4 vCPU |
+| Remaining theoretical standard quota | 12 vCPU, subject to other EC2 limits |
+| G/VT On-Demand vCPU quota | **0 vCPU** |
+| `m7i.2xlarge` regional support | Confirmed by EC2 DescribeInstanceTypes |
+| `g6.2xlarge` regional support | Confirmed by EC2 DescribeInstanceTypes |
+| GPU model | NVIDIA L4, 22,888 MiB advertised GPU memory (24 GB class) |
+
+The proposed `m7i.2xlarge` requires 8 vCPU and fits within the currently observed 12-vCPU headroom, but quota usage must be rechecked at launch. The G6 instance is technically supported in the region, but the current G/VT quota of zero blocks an On-Demand G6 launch until an EC2 quota increase is approved. Spot quota and availability must be checked separately; do not assume Spot bypasses every account restriction.
+
+### Live On-Demand compute price from AWS Pricing API
+
+| Instance | USD/hour | 730-hour compute-only month |
+|---|---:|---:|
+| m7i.2xlarge | $0.4284 | $312.73 |
+| g6.2xlarge | $1.03688 | $756.92 |
+
+These are AWS Pricing API values for Linux/shared tenancy in EU (Stockholm), retrieved 2026-12-05. They exclude EBS, S3, snapshots, data transfer, NAT, public IPv4, logs, tax and support.
+
+### Cost visibility observed
+
+- Cost Explorer for 2026-12-01 through 2026-12-06 returned approximately $0 net UnblendedCost in the returned service groups, with small offsets between EC2 and data transfer. This is a short month-to-date snapshot, not a future spend forecast.
+- One budget was returned: `Atlas-GBrain-M0-Monthly`, $45 monthly limit, $13.329 actual spend at inspection time. This budget belongs to the existing GBrain workload; it is not a Factory budget.
+- The read did not establish remaining AWS promotional credits. Do not assume credits are available or apply to every service.
+
+### Deployment decision
+
+**CPU candidate can proceed to a separately approved pilot plan after local PoC. GPU is blocked on quota increase.** Do not request a GPU quota increase until a Wan/FLUX/ASR benchmark justifies it and a GPU budget is approved.
+
+No EC2 instance, queue, S3 bucket, IAM role, budget or quota was created or modified during this inspection.
