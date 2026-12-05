@@ -1,0 +1,49 @@
+{
+  "job_id": "AF-2026-000001",
+  "schema_version": "0.1",
+  "tenant": {
+    "project_id": "AI-000036",
+    "owner": "Atlas Media Studio",
+    "environment": "dev"
+  },
+  "production_line": "global_clip",
+  "job_type": "VIDEO_HIGHLIGHTS_9_16",
+  "priority": "P1",
+  "source": {
+    "source_id": "AMS-FIXTURE-001",
+    "source_url": "https://example.invalid/authorized-fixture.mp4",
+    "rights_reference": "AMS-RIGHTS-RECORD-001",
+    "rights_status": "verified_owned",
+    "observed_at": "2026-12-05T12:00:00-03:00"
+  },
+  "input": {
+    "artifact_uris": ["s3://atlas-factory-dev/ingress/AMS-FIXTURE-001/source.mp4"],
+    "brief_uri": "s3://atlas-factory-dev/ingress/AMS-FIXTURE-001/brief.json",
+    "metadata": {
+      "language": "pt-BR",
+      "clip_count": 3,
+      "target_duration_seconds": [30, 60]
+    }
+  },
+  "output": {
+    "artifact_types": ["mp4", "srt", "review_manifest"],
+    "format": "mp4",
+    "resolution": "1080x1920",
+    "destination": "s3://atlas-factory-dev/outbox/AF-2026-000001/"
+  },
+  "execution": {
+    "model_profile": "gpt-oss-20b-batch-experimental",
+    "worker_profile": "cpu-media-single",
+    "max_attempts": 2,
+    "timeout_seconds": 3600,
+    "idempotency_key": "AI-000036:AMS-FIXTURE-001:clips-v1",
+    "estimated_cost_limit_usd": 2
+  },
+  "approval": {
+    "required": true,
+    "status": "pending_human_validation",
+    "approver": "Atlas Media Studio editorial owner"
+  },
+  "created_at": "2026-12-05T12:00:00-03:00",
+  "correlation_id": "PILOT-001-TEST-001"
+}
