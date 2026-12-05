@@ -17,15 +17,14 @@
 - Atlas fit: batch reasoning, classifying content, summarizing, preparing job plans, structured extraction and first API inference experiment.
 - CPU: can be evaluated on 32 GiB RAM with conservative context, but inference may be slow. Not approved as a real-time multi-user chatbot backend until measured.
 
-### Second reasoning/engineering benchmark: Qwen3.8-27B
+### Second reasoning/engineering benchmark: Qwen family — exact 27B candidate UNVERIFIED
 
-- Upstream: https://huggingface.co/Qwen/Qwen3.8-27B
-- License: Apache-2.0 (verify exact model card and all bundled components at the pinned revision).
-- Capability: text reasoning/coding plus visual/video understanding.
-- Important distinction: understands images/video; it is not an image or video generator.
-- Size: 27B dense; quantized Q4 still requires a substantial memory footprint. Prefer GPU evaluation or a controlled CPU/offload benchmark.
+- Candidate name/link from preliminary research: https://huggingface.co/Qwen/Qwen3.8-27B — exact official repository, release and revision have NOT been independently verified in this pass. Do not download this exact identifier until verified.
+- Qwen model-family releases have different architectures, licenses and hardware requirements. Select an exact official model card first.
+- The intended role is a stronger text/code reasoning model with visual understanding where the chosen model supports it. Visual understanding is not image/video generation.
+- A 27B dense BF16 model would exceed 32 GiB RAM; quantized variants need separate provenance and memory tests.
 - Atlas fit: AEI, engineering analysis, document/image understanding and research.
-- Status: second benchmark, not the first download for the CPU-only pilot.
+- Status: candidate family only; no second model download authorized.
 
 ## 2. Separate generative models
 
