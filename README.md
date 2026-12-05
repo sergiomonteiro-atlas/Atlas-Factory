@@ -93,3 +93,17 @@ All technical figures are planning estimates until measured in the chosen enviro
 6. Add local LLM inference and GPU generation only where measured value justifies them.
 
 **No production deployment or spending is authorized by this README.**
+
+
+## Canonical project links
+
+- Platform Discovery: [AI-000047](https://github.com/AtlasHub-Si/Atlas-Intelligence/issues/47)
+- Technical assessment: [AEI-RS-000004](https://github.com/AtlasHub-Si/Atlas-Engineering-Intelligence/issues/8)
+- Existing media implementation: [Atlas Media Studio](https://github.com/AtlasHub-Si/atlas-media-studio) · [Factory integration note](https://github.com/AtlasHub-Si/atlas-media-studio/blob/main/00_Playbook_e_Aprendizados/05_ATLAS_FACTORY_INTEGRATION.md)
+- Tutor product: [Atlas-Tutor](https://github.com/AtlasHub-Si/Atlas-Tutor) · [Factory asset-generation contract](https://github.com/AtlasHub-Si/Atlas-Tutor/blob/main/docs/FACTORY-ASSET-GENERATION.md)
+- Atlas AI / memory architecture: [Atlas Cortex](https://github.com/AtlasHub-Si/Atlas-Cortex)
+- Engineering research and numbered project register: [Atlas Engineering Intelligence](https://github.com/AtlasHub-Si/Atlas-Engineering-Intelligence)
+
+## Repository licensing
+
+No root `LICENSE` file has been added. The repository is public, but public visibility alone does not grant third parties permission to reuse the documentation or future code. Decide the repository-level license before accepting external contributions or publishing reusable code. Upstream project/model licenses do not automatically apply to Atlas-authored material.
