@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sergiomonteiro-atlas/Atlas-Factory/blob/main/schemas/job-manifest.schema.json",
+  "title": "Atlas Factory Job Manifest",
+  "description": "Initial contract proposal. Validate and evolve before production use.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["job_id", "schema_version", "tenant", "production_line", "job_type", "priority", "input", "output", "execution", "approval"],
+  "properties": {
+    "job_id": {"type": "string", "pattern": "^AF-[A-Z0-9-]+$"},
+    "schema_version": {"type": "string", "const": "0.1"},
+    "tenant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_id", "owner"],
+      "properties": {
+        "project_id": {"type": "string"},
+        "owner": {"type": "string"},
+        "environment": {"type": "string", "enum": ["dev", "staging", "production"]}
+      }
+    },
+    "production_line": {"type": "string", "enum": ["global_clip", "original_studio", "dev_factory", "industrial_knowledge", "commerce", "learning_content", "model_lab", "prospecting"]},
+    "job_type": {"type": "string"},
+    "priority": {"type": "string", "enum": ["P0", "P1", "P2", "P3"]},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {"type": "string"},
+        "source_url": {"type": "string", "format": "uri"},
+        "rights_reference": {"type": "string"},
+        "rights_status": {"type": "string", "enum": ["verified_owned", "licensed", "authorized", "pending_review", "blocked"]},
+        "observed_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_uris"],
+      "properties": {
+        "artifact_uris": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "brief_uri": {"type": "string"},
+        "metadata": {"type": "object"}
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_types"],
+      "properties": {
+        "artifact_types": {"type": "array", "items": {"type": "string"}},
+        "format": {"type": "string"},
+        "resolution": {"type": "string"},
+        "destination": {"type": "string"}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_attempts", "timeout_seconds"],
+      "properties": {
+        "model_profile": {"type": "string"},
+        "worker_profile": {"type": "string"},
+        "max_attempts": {"type": "integer", "minimum": 1, "maximum": 5},
+        "timeout_seconds": {"type": "integer", "minimum": 1},
+        "idempotency_key": {"type": "string"},
+        "estimated_cost_limit_usd": {"type": "number", "minimum": 0}
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "status"],
+      "properties": {
+        "required": {"type": "boolean"},
+        "status": {"type": "string", "enum": ["not_required", "pending_human_validation", "approved", "rejected"]},
+        "approver": {"type": "string"},
+        "approved_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "correlation_id": {"type": "string"}
+  }
+}
