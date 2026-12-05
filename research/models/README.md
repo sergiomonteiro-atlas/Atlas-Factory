@@ -44,3 +44,38 @@
 - Record quantization method, context length, RAM/VRAM, cold-start, tokens/sec and actual task quality.
 - No child/customer/confidential source data sent to a provider without data policy approval.
 - Do not call a derivative "trained from scratch by Atlas". Name the upstream foundation model and Atlas fine-tune/adapter relationship.
+
+
+## Additional candidates added 2026-12-05
+
+### AEI-OS-000050 — Liquid AI LFM2.5-24B-A2B
+- 24B total / 2B active, reasoning + tool use, 131K context.
+- Q4_K_M ~14.5 GB; QAD Q4_0 ~13.6 GB.
+- LFM Open License v1.0, includes US$10M annual-revenue commercial-use threshold.
+- Local CPU benchmark candidate.
+- AEI report: https://github.com/AtlasHub-Si/Atlas-Engineering-Intelligence/blob/main/research/open-source/AEI-OS-000050/README.md
+
+### AEI-OS-000051 — Liquid AI LFM3-Omni-2B
+- Approx. 4.5 GB model snapshot.
+- Inputs: text, images, video and audio; outputs text and speech.
+- LFM Open License v1.0, US$10M annual-revenue commercial-use threshold.
+- Edge multimodal perception candidate, not a frontier reasoning model or media generator.
+- AEI report: https://github.com/AtlasHub-Si/Atlas-Engineering-Intelligence/blob/main/research/open-source/AEI-OS-000051/README.md
+
+### AEI-OS-000052 — Qwen4-35B-A3B
+- 35B main / ~3.8B active + ~20.5B PLE (~56B total).
+- Native text/image/video inputs, 1M context; text output.
+- Apache-2.0.
+- Q4_K_M ~36 GB on disk and published resident RAM estimate ~21.9 GB; possible constrained m7i.2xlarge test with small context, one request and no simultaneous FFmpeg render.
+- Does not generate images/video.
+- AEI report: https://github.com/AtlasHub-Si/Atlas-Engineering-Intelligence/blob/main/research/open-source/AEI-OS-000052/README.md
+
+### AEI-OS-000053 — Amazon Ergo-1.0
+- 1.1T total / 55B active, 1M context; text-only frontier agentic coding model.
+- Amazon Ergo Open-Weights License. Commercial use permitted; separate MaaS written agreement only if combined gross revenue exceeds US$20M in any consecutive 12 months.
+- MXFP4 626 GB; MXFP8 1.17 TB; BF16 2.22 TB.
+- Use Bedrock first; no self-hosting on current Atlas infrastructure.
+- Bedrock price Global cross-region $1/M input and $3/M output; no in-region inference.
+- AEI report: https://github.com/AtlasHub-Si/Atlas-Engineering-Intelligence/blob/main/research/open-source/AEI-OS-000053/README.md
+
+**Selection principle:** no single model should be assigned every task. Separate local reasoning, multimodal perception, lightweight routing and hosted frontier engineering.
