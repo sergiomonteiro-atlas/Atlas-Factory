@@ -77,7 +77,7 @@ The GitHub documentation and Discovery records are being established. At this ba
 - No new EC2 instance has been provisioned for Atlas Factory.
 - No model has been downloaded by this initiative.
 - No candidate upstream project has been installed or functionally tested.
-- No AWS quota, credits, current account state, target AZ or final price has been verified.
+- AWS account state and region were inspected read-only on 2026-12-05. m7i.2xlarge and g6.2xlarge are supported in eu-north-1; standard On-Demand quota is 16 vCPU with 4 currently in use; G/VT On-Demand quota is 0 vCPU; G6 is blocked until quota approval. Current Pricing API rates are recorded in the deployment document. Promotional credit balance remains unverified.
 - No autonomous publishing or external customer workflow is active.
 - No benchmark or throughput result is claimed.
 
