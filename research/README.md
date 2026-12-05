@@ -34,3 +34,15 @@ This folder is the evidence-backed register for upstream projects, models, infra
 | AEI-OS-000049 | Wan2.2-TI2V-5B | Video generator | Experimental 24 GB GPU minimum | Model desk review |
 
 No installation, performance test or security test has been performed as part of this desk review.
+
+
+## 2026-12-05 — expanded model portfolio
+
+The full comparison and revised role selection are in [Model Portfolio Update](../docs/10-MODEL-PORTFOLIO-UPDATE-2026-12-05.md). The four additional assessments are:
+| ID | Model | Role | License | Status |
+|---|---|---|---|---|
+| AEI-OS-000050 | Liquid LFM2.5-24B-A2B | Efficient local reasoning and tool use | LFM Open License v1.0; US$10M annual revenue condition | Desk review |
+| AEI-OS-000051 | Liquid LFM3-Omni-2B | Edge audio/image/video understanding and speech | LFM Open License v1.0; US$10M annual revenue condition | Desk review |
+| AEI-OS-000052 | Qwen4-35B-A3B | Local multimodal reasoning and image/video understanding | Apache-2.0 | Desk review |
+| AEI-OS-000053 | Amazon Ergo-1.0 | Frontier agentic coding and engineering | Amazon Ergo Open-Weights License; US$20M MaaS agreement trigger | Desk review |
+
