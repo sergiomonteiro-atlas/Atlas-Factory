@@ -57,6 +57,7 @@ No candidate is approved for installation or production merely by appearing here
 | [07 Hermes / OMH integration](docs/07-HERMES-OMH-INTEGRATION.md) | Supervisor, MCP/API and worker boundaries |
 | [08 Security, rights and quality](docs/08-SECURITY-RIGHTS-AND-QUALITY.md) | Human gates, media rights, privacy and isolation |
 | [09 Economics and metrics](docs/09-OPERATING-ECONOMICS-AND-METRICS.md) | Cost model, unit economics and dashboard metrics |
+| [10 Model portfolio update](docs/10-MODEL-PORTFOLIO-UPDATE-2026-12-05.md) | Current Liquid AI, Qwen4, Amazon Ergo and gpt-oss comparison |
 | [Research index](research/README.md) | Open-source, models and market research |
 | [Job manifest schema](schemas/job-manifest.schema.json) | First canonical job contract |
 | [Decision ADR-0001](DECISIONS/ADR-0001-FACTORY-AS-SHARED-PRODUCTION-PLATFORM.md) | Architecture decision record |
@@ -69,6 +70,10 @@ No candidate is approved for installation or production merely by appearing here
 - **Atlas Media Studio** owns current editorial engines, channel configuration, asset registry and publication operation. Factory integration is documented separately in that repository.
 - **Atlas Tutor** retains its product/pedagogical Discovery at [AI-000044](https://github.com/AtlasHub-Si/Atlas-Intelligence/issues/44). Factory may generate reviewed learning assets; it is not the Tutor runtime.
 - **Atlas Cortex / GBrain** remains the existing memory and knowledge architecture. Factory must not create a duplicate memory system.
+
+## Model portfolio update
+
+The first gpt-oss-20b suggestion is now a benchmark baseline, not a preselected winner. Current candidates and selection roles are documented in [Model Portfolio Update — 2026-12-05](docs/10-MODEL-PORTFOLIO-UPDATE-2026-12-05.md).
 
 ## Current-state declaration (2026-12-05)
 
