@@ -44,8 +44,8 @@ The immediate priority is **Qwen4-35B-A3B**. The aim is not to declare it the At
 - Model licence: Apache-2.0 according to the model card; retain notices and review all bundled/runtime components separately.
 - Architecture: 35B main parameters, approximately 3.8B active; multimodal input capabilities as declared by the exact official revision.
 - Candidate quantization: Q4_K_M GGUF; approximate file size 36 GB. Exact artifact and checksum must be pinned before download.
-- Initial target host profile: 8 vCPU / 32 GiB CPU-only EC2 lab, pending infrastructure migration confirmation in AtlasInfra.
-- **Important capacity warning:** 32 GiB is a constrained test host, not a promise of safe high-concurrency serving. The quantized weights alone consume substantial memory; KV cache, runtime, OS, gateway and workers need headroom. The current 100 GB EBS volume and observed free space must be checked before downloading a 36 GB model artefact.
+- Verified host profile (2026-12-06): EC2 m7i.2xlarge, 8 vCPU / 32 GiB, CPU-only, in eu-north-1. The resize is recorded in AtlasInfra.
+- **Important capacity warning:** 32 GiB is a constrained test host, not a promise of safe high-concurrency serving. The quantized weights alone consume substantial memory; KV cache, runtime, OS, gateway and workers need headroom. The existing 100 GB EBS root filesystem currently has approximately 58 GiB free. That is not sufficient margin for a safe model download, temporary files and runtime cache; storage preparation is a hard preflight gate.
 
 The test programme must compare:
 1. functional correctness and quality;
@@ -104,7 +104,7 @@ No benchmark, stress result or production capacity claim is valid until it inclu
 - Qwen4-35B-A3B is the primary model under evaluation, not yet a validated Atlas production model.
 - No Qwen4 weights have been downloaded to AtlasBot-AWS as part of this test programme.
 - No local Qwen benchmark, throughput test or stress test has been completed.
-- AtlasBot-AWS is still documented in AtlasInfra as m7i-flex.large pending the approved resize to m7i.2xlarge.
+- AtlasBot-AWS has been resized and verified in AtlasInfra as m7i.2xlarge (8 vCPU / 32 GiB). The original 100 GB encrypted gp3 root volume was preserved.
 - AtlasInfra reports Amazon Bedrock as paused with zero current request flow. Any Bedrock-based model idea in historical research is not an active route or current benchmark dependency.
 - Current inference consumption is reported as free API access; exact routes require a live, redacted audit in AtlasInfra.
 - The free API research repositories are discovery inputs only; they are not approved for sensitive or production workloads.
