@@ -45,13 +45,9 @@ The AtlasBot-AWS inventory in AtlasInfra confirms the completed resize to m7i.2x
 
 ### Storage gate
 
-The post-resize host audit recorded approximately 58 GiB free on the existing 100 GB encrypted gp3 root filesystem (96 GiB usable). A Q4_K_M model artefact is approximately 36 GB before runtime cache, temporary download space, logs, test fixtures and container images.
+The post-resize host audit recorded approximately 58 GiB free on the existing 100 GB encrypted gp3 root filesystem (96 GiB usable). A separate 150 GB encrypted gp3 EBS data volume has now been created and mounted at /srv/atlas-ai. Its ext4 filesystem provides approximately 147 GiB usable and 140 GiB free. The original root volume remains unchanged. Exact volume ID, UUID, mount and validation evidence are recorded in [AtlasInfra](https://github.com/AtlasHub-Si/Atlas-Infra/blob/main/docs/operations/atlasbot-aws-lab.md).
 
-**Do not download Qwen4 to the current root volume at this free-space level.** A 36 GB artefact would leave only about 22 GiB before runtime/cache/temporary overhead, which is too narrow for a robust test environment. First choose and approve one of:
-- increase the existing EBS volume in a separately managed infrastructure change; or
-- attach a dedicated encrypted model/data EBS volume with a documented mount, backup and retention policy.
-
-Keep the original 100 GB volume during the EC2 instance-type migration unless a separate storage change is explicitly approved. Record the final filesystem capacity and safety margin before artefact transfer.
+**Storage gate: PASS for model staging capacity.** The new data volume provides a dedicated location for model artefacts, runtime assets, cache and benchmark outputs. This does not mean Qwen4 is downloaded or ready to load. Before transfer, the team must still define a snapshot/backup and retention policy for the new volume, create service-specific directories and permissions, confirm exact runtime compatibility, pin the model artefact and checksum, and verify memory/CPU headroom. Do not use the root filesystem for the model artefact.
 
 ### Memory gate
 
@@ -59,12 +55,12 @@ The published Q4_K_M resident-memory estimate is approximately 21.9 GB, not a co
 
 Required preflight:
 - [x] EC2 target type and guest CPU/RAM verified in AtlasInfra — m7i.2xlarge, 8 vCPU, approximately 30 GiB guest-visible memory.
-- [x] Root/data volume capacity and free space verified — 100 GB gp3 root, approximately 58 GiB free; model staging remains blocked pending separate storage preparation.
+- [x] Root/data volume capacity and free space verified — 100 GB encrypted gp3 root (~58 GiB free) plus dedicated 150 GB encrypted gp3 data volume at /srv/atlas-ai (~140 GiB free).
 - [ ] At least 20% disk headroom remains after model artefact and runtime are staged.
 - [ ] Memory baseline recorded with protected services running.
 - [ ] Runtime compatibility confirmed against exact Qwen4 architecture.
 - [ ] No heavy FFmpeg render or second large model runs concurrently.
-- [ ] Snapshot/backup and rollback documented.
+- [ ] Snapshot/backup and rollback documented for the new data volume; no dedicated snapshot policy is active yet.
 - [ ] Test budget, duration and automatic stop thresholds approved.
 
 If memory headroom is insufficient, stop and change the test topology; do not force the model to load by disabling host safeguards.
