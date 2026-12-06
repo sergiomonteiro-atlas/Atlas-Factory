@@ -41,13 +41,13 @@ Pin the exact model repository revision, filename, quantization, tokenizer, runt
 
 ## 3. Infrastructure constraints and preflight
 
-The AtlasBot-AWS inventory in AtlasInfra records the host as m7i-flex.large with 2 vCPU / 8 GiB at the last audit, with a separately approved target of m7i.2xlarge (8 vCPU / 32 GiB). The resize must be verified before this plan can use the target profile.
+The AtlasBot-AWS inventory in AtlasInfra confirms the completed resize to m7i.2xlarge (8 vCPU / 32 GiB) on 2026-12-06. Post-restart SSM evidence confirms 8 guest vCPU and approximately 30 GiB visible memory. The instance is CPU-only.
 
 ### Storage gate
 
-The last host audit recorded approximately 51 GB free on the existing 100 GB encrypted gp3 root volume. A Q4_K_M model artefact is approximately 36 GB before runtime cache, temporary download space, logs, test fixtures and container images.
+The post-resize host audit recorded approximately 58 GiB free on the existing 100 GB encrypted gp3 root filesystem (96 GiB usable). A Q4_K_M model artefact is approximately 36 GB before runtime cache, temporary download space, logs, test fixtures and container images.
 
-**Do not download Qwen4 to the current root volume at this free-space level.** First choose and approve one of:
+**Do not download Qwen4 to the current root volume at this free-space level.** A 36 GB artefact would leave only about 22 GiB before runtime/cache/temporary overhead, which is too narrow for a robust test environment. First choose and approve one of:
 - increase the existing EBS volume in a separately managed infrastructure change; or
 - attach a dedicated encrypted model/data EBS volume with a documented mount, backup and retention policy.
 
@@ -58,8 +58,8 @@ Keep the original 100 GB volume during the EC2 instance-type migration unless a 
 The published Q4_K_M resident-memory estimate is approximately 21.9 GB, not a complete host sizing guarantee. Actual peak includes runtime allocations, KV cache, context, OS, Docker, LiteLLM, AtlasBot-Core, Caddy and any worker processes.
 
 Required preflight:
-- [ ] EC2 target type and guest CPU/RAM verified in AtlasInfra.
-- [ ] Root/data volume capacity and free space verified.
+- [x] EC2 target type and guest CPU/RAM verified in AtlasInfra — m7i.2xlarge, 8 vCPU, approximately 30 GiB guest-visible memory.
+- [x] Root/data volume capacity and free space verified — 100 GB gp3 root, approximately 58 GiB free; model staging remains blocked pending separate storage preparation.
 - [ ] At least 20% disk headroom remains after model artefact and runtime are staged.
 - [ ] Memory baseline recorded with protected services running.
 - [ ] Runtime compatibility confirmed against exact Qwen4 architecture.
