@@ -2,6 +2,8 @@
 
 **Purpose:** revise the first model shortlist after the 2026-12-04 Qwen4 and 2026-12-01 Amazon Ergo releases, and the Liquid AI LFM2.5/LFM3 family.
 
+> **Operational correction — 2026-12-06:** Amazon Bedrock is currently **PAUSED with zero request flow** according to the AtlasInfra current-state record. The Amazon Ergo / Bedrock section below is retained as model research only. It is not an active provider route, live benchmark dependency, or approved spend path. Do not send requests to Bedrock unless it is separately reactivated and approved.
+
 ## Decision summary
 
 The initial gpt-oss-20b recommendation was too narrow. Keep it as a baseline candidate, but do not preselect it as the Factory's default. Atlas should evaluate a portfolio of complementary models rather than look for one model that does everything.
@@ -11,7 +13,7 @@ The initial gpt-oss-20b recommendation was too narrow. Keep it as a baseline can
 | Liquid LFM2.5-24B-A2B | Reasoning + agentic tool use | LFM Open License v1.0; $10M commercial revenue threshold | Q4_K_M ~14.5 GB | m7i.2xlarge CPU test, one request | P0 local reasoning benchmark |
 | Qwen4-35B-A3B | Reasoning/coding + image/video understanding | Apache-2.0 | Q4_K_M ~36 GB file; published resident RAM estimate ~21.9 GB | m7i.2xlarge controlled CPU test, small context; GPU later | P0 multimodal local benchmark |
 | Liquid LFM3-Omni-2B | Text/image/video/audio understanding and speech response | LFM Open License v1.0; $10M threshold | Hugging Face snapshot ~4.5 GB | CPU/edge proof of concept | P1 perception/voice specialist |
-| Amazon Ergo-1.0 | Frontier coding and long-running agentic work | Amazon Ergo Open-Weights License; $20M MaaS written-agreement trigger | MXFP4 626 GB; MXFP8 1.17 TB; BF16 2.22 TB | Bedrock API first | P0 hosted engineering benchmark |
+| Amazon Ergo-1.0 | Frontier coding and long-running agentic work | Amazon Ergo Open-Weights License; $20M MaaS written-agreement trigger | MXFP4 626 GB; MXFP8 1.17 TB; BF16 2.22 TB | Bedrock route paused; research only | Deferred |
 | gpt-oss-20b | Reasoning baseline / open-weight alternative | Apache-2.0 + published usage policy | Ollama package ~14 GB | Keep as baseline | P1 comparison |
 
 Model records:
@@ -58,22 +60,22 @@ Liquid official references:
 - Published resident RAM estimates for Q4_K_M are ~21.9 GB. This is not complete host headroom and does not mean 1M context fits in 32 GB.
 - This is the strongest candidate for a constrained local multimodal test on the proposed m7i.2xlarge. Start with 8K–16K context, one request and no concurrent FFmpeg render. Measure actual peak memory and throughput.
 - It understands video/images; it does not generate images or videos.
+- The dedicated execution plan is [Qwen4 Intensive Workload Test Plan](11-QWEN4-INTENSIVE-WORKLOAD-TEST-PLAN.md).
 
 Official references:
 - https://huggingface.co/Qwen/Qwen4-35B-A3B
 - https://github.com/QwenLM/Qwen4
 - https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF
 
-## 3. Amazon Ergo-1.0
+## 3. Amazon Ergo-1.0 — research only, Bedrock paused
 
 - Released 2026-12-01; 1.1T total / 55B active; MoE; 1M context; text in/text out.
 - Purpose-built for agentic coding and professional work.
 - Weights are downloadable and modifiable; license is Amazon Ergo Open-Weights License, not Apache-2.0.
 - License permits commercial products subject to Acceptable Use Policy. For a Model-as-a-Service offering (hosted inference/fine-tuning endpoint), a separate written agreement is required only if combined gross revenue of the company and affiliates exceeds US$20M in any consecutive 12 months. Internal use and unrelated commercial activity are not included in that MaaS trigger.
 - Self-host MXFP4 is 626 GB; MXFP8 1.17 TB; BF16 2.22 TB. It is an enterprise multi-GPU model. Not suitable for the current 32 GiB CPU host or single L4.
-- Bedrock is the practical first access route: global cross-region input $1/M tokens, output $3/M tokens; 400+ output tokens/sec is Amazon's service claim. US-Geo pricing is $1.10/$3.30. Bedrock reports Zero Data Retention and Zero Operator Access.
-- Bedrock supports only US Geo and Global cross-region inference; no In-Region. Global routing must be assessed for data residency. eu-north-1 global profile is listed as available.
-- Good candidate for a controlled engineering benchmark if Bedrock access and spend controls are verified. Do not attempt a local download for Atlas Factory.
+- Historical research identified Bedrock as a possible hosted access route. **That route is currently paused and has zero request flow.** No active Bedrock benchmark or spend is assumed.
+- Revisit only after a separate business, privacy, data-residency and spend approval.
 
 Official references:
 - https://huggingface.co/Amazon-FMR/Ergo
@@ -90,7 +92,7 @@ Do not select a single "Atlas model" yet. Proposed roles:
 | Local multimodal reasoning and media comprehension | Qwen4-35B-A3B |
 | Lightweight multimodal perception / speech | LFM3-Omni-2B |
 | Lightweight routing / simple agent tools | LFM3-1.7B |
-| Complex engineering / agentic coding frontier | Amazon Ergo through Bedrock |
+| Complex engineering / agentic coding frontier | Amazon Ergo research only; Bedrock route paused |
 | Image generation | FLUX.2 Klein 4B (separate generative model) |
 | Video generation | Wan2.2-TI2V-5B (separate generative model) |
 
@@ -103,7 +105,7 @@ Run the same test suite on:
 2. Qwen4-35B-A3B Q4_K_M.
 3. gpt-oss-20b.
 4. LFM3-Omni-2B for multimodal tasks only.
-5. Amazon Ergo via Bedrock for coding tasks only.
+5. Amazon Ergo only if a separate hosted-access route is explicitly reactivated and approved; not in the current active test set.
 
 Measure:
 - task success by human rubric;
@@ -129,7 +131,7 @@ Initial tasks:
 
 **CPU worker:** keep m7i.2xlarge as the first cloud compute candidate, but run a local PoC before provisioning. Benchmark Liquid LFM2.5-24B-A2B and Qwen4-35B-A3B at conservative context. Keep media rendering on a separate job window/worker to prevent memory contention.
 
-**Hosted frontier:** evaluate Amazon Ergo via Bedrock with token budget, regional routing review, ZDR/ZOA understanding and service spend cap. It is not a local model candidate for the current factory.
+**Hosted frontier:** Amazon Ergo is research only while Bedrock remains paused. Do not assume access, usage or spend.
 
 **Small multimodal:** add LFM3-Omni-2B to the local edge test, especially for audiovisual understanding. Do not assume it replaces ASR/TTS until compared.
 
