@@ -45,7 +45,7 @@ The immediate priority is **Qwen4-35B-A3B**. The aim is not to declare it the At
 - Architecture: 35B main parameters, approximately 3.8B active; multimodal input capabilities as declared by the exact official revision.
 - Candidate quantization: Q4_K_M GGUF; approximate file size 36 GB. Exact artifact and checksum must be pinned before download.
 - Verified host profile (2026-12-06): EC2 m7i.2xlarge, 8 vCPU / 32 GiB, CPU-only, in eu-north-1. The resize is recorded in AtlasInfra.
-- **Important capacity warning:** 32 GiB is a constrained test host, not a promise of safe high-concurrency serving. The quantized weights alone consume substantial memory; KV cache, runtime, OS, gateway and workers need headroom. The existing 100 GB EBS root filesystem currently has approximately 58 GiB free. That is not sufficient margin for a safe model download, temporary files and runtime cache; storage preparation is a hard preflight gate.
+- **Important capacity warning:** 32 GiB is a constrained test host, not a promise of safe high-concurrency serving. The quantized weights alone consume substantial memory; KV cache, runtime, OS, gateway and workers need headroom. A dedicated 150 GB encrypted gp3 EBS data volume is now mounted at /srv/atlas-ai, with approximately 140 GiB free. The original 100 GB encrypted gp3 root volume remains unchanged, with approximately 58 GiB free. Storage capacity is ready for staging; backup policy, runtime compatibility, model provenance and memory/CPU preflight remain open gates.
 
 The test programme must compare:
 1. functional correctness and quality;
@@ -75,7 +75,7 @@ No benchmark, stress result or production capacity claim is valid until it inclu
 ## First execution sequence
 
 1. Confirm the AtlasBot-AWS migration and current host capacity in AtlasInfra.
-2. Confirm EBS free space; expand storage or use a dedicated model volume if needed before downloading Q4 weights.
+2. Confirm the dedicated /srv/atlas-ai volume, backup/retention policy and free-space watermark before downloading Q4 weights.
 3. Select and pin the Qwen4 runtime/quantization artefact.
 4. Run correctness and single-request baselines.
 5. Measure context scaling and memory pressure.
@@ -102,9 +102,9 @@ No benchmark, stress result or production capacity claim is valid until it inclu
 ## Current-state declaration — 2026-12-06
 
 - Qwen4-35B-A3B is the primary model under evaluation, not yet a validated Atlas production model.
-- No Qwen4 weights have been downloaded to AtlasBot-AWS as part of this test programme.
+- No Qwen4 weights have been downloaded to AtlasBot-AWS as part of this test programme. The dedicated model-data volume is mounted and storage capacity is ready, but backup/retention, runtime compatibility and resource gates remain open.
 - No local Qwen benchmark, throughput test or stress test has been completed.
-- AtlasBot-AWS has been resized and verified in AtlasInfra as m7i.2xlarge (8 vCPU / 32 GiB). The original 100 GB encrypted gp3 root volume was preserved.
+- AtlasBot-AWS has been resized and verified in AtlasInfra as m7i.2xlarge (8 vCPU / 32 GiB). The original 100 GB encrypted gp3 root volume was preserved; a separate 150 GB encrypted gp3 data volume is mounted at /srv/atlas-ai.
 - AtlasInfra reports Amazon Bedrock as paused with zero current request flow. Any Bedrock-based model idea in historical research is not an active route or current benchmark dependency.
 - Current inference consumption is reported as free API access; exact routes require a live, redacted audit in AtlasInfra.
 - The free API research repositories are discovery inputs only; they are not approved for sensitive or production workloads.
